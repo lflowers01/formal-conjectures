@@ -26,9 +26,17 @@ Taylor conjecture that all cyclic rotations remain Costas precisely for the perm
 obtained by the Welch construction. Only the positions rotate. The differences between symbols
 are ordinary integers.
 
-*Reference:* I. Rubio and J. Torres,
-[Circular Costas maps](https://arxiv.org/abs/2210.16661),
-Definition 1, Proposition 2 and Conjecture 3.
+*References:*
+* S. W. Golomb and H. Taylor, *Constructions and properties of Costas arrays*,
+  Proc. IEEE 72 (1984), 1143–1163.
+* S. W. Golomb and O. Moreno, *On periodicity properties of Costas arrays and a conjecture on
+  permutation polynomials*, IEEE Trans. Inform. Theory 42 (1996), 2252–2253.
+* A. Muratović-Ribić, A. Pott, D. Thomson, and Q. Wang, *On the characterization of a
+  semi-multiplicative analogue of planar functions over finite fields*,
+  Contemp. Math. 632 (2015), 317–325.
+* I. Rubio and J. Torres, [Circular Costas maps](https://arxiv.org/abs/2210.16661),
+  Definition 1, Proposition 2 and Conjecture 3 (published as J. Torres and I. Rubio,
+  Cryptogr. Commun. 15 (2023), 941–958).
 -/
 
 @[expose] public section
@@ -46,6 +54,29 @@ The entries of $f$ are zero-based, so the corresponding symbols are $f(i)+1$. -/
 def IsWelch {n : ℕ} (f : Equiv.Perm (Fin n)) : Prop :=
   (n + 1).Prime ∧ ∃ α : ZMod (n + 1), IsPrimitiveRoot α n ∧
     ∃ c : Fin n, ∀ i : Fin n, (((f i).val + 1 : ℕ) : ZMod (n + 1)) = α ^ (i.val + c.val)
+
+/-- A permutation $f$ of `Fin n` is circular Costas modulo $n + 1$ if at every nonzero cyclic
+lag $d$, the modular differences $f(i + d) - f(i) \pmod{n + 1}$ are pairwise distinct
+(Golomb and Moreno, 1996; Rubio and Torres, [arXiv:2210.16661](https://arxiv.org/abs/2210.16661)).
+-/
+def IsCircularCostas {n : ℕ} [NeZero n] (f : Equiv.Perm (Fin n)) : Prop :=
+  ∀ d : Fin n, d ≠ 0 →
+    Function.Injective (fun i : Fin n ↦ ((f (i + d)).val : ZMod (n + 1)) - (f i).val)
+
+/-- Complementary-sign collision witness: at some nonzero cyclic lag $d$ and residue
+$\Delta \in [2, n - 1]$, two columns realize the integer differences $+\Delta$ and
+$-(n + 1 - \Delta)$. -/
+def HasComplementarySignPair {n : ℕ} [NeZero n] (f : Equiv.Perm (Fin n)) : Prop :=
+  ∃ d : Fin n, d ≠ 0 ∧ ∃ Δ : ℕ, 2 ≤ Δ ∧ Δ ≤ n - 1 ∧
+    (∃ i : Fin n, ((f (i + d)).val : ℤ) - (f i).val = (Δ : ℤ)) ∧
+    (∃ j : Fin n, ((f (j + d)).val : ℤ) - (f j).val = -((n + 1 - Δ : ℕ) : ℤ))
+
+/-- Collided non-unit residues $\Delta \in [2, n - 1]$ at cyclic lag $d$, where both $+\Delta$
+and $-(n + 1 - \Delta)$ appear among the cyclic integer differences. -/
+def collidedResidues {n : ℕ} [NeZero n] (f : Equiv.Perm (Fin n)) (d : Fin n) : Finset ℕ :=
+  (Finset.Icc 2 (n - 1)).filter fun Δ ↦
+    (∃ i : Fin n, ((f (i + d)).val : ℤ) - (f i).val = (Δ : ℤ)) ∧
+    (∃ j : Fin n, ((f (j + d)).val : ℤ) - (f j).val = -((n + 1 - Δ : ℕ) : ℤ))
 
 /-- The shift by zero recovers the original Costas permutation. -/
 @[category API, AMS 5 94]
@@ -94,6 +125,74 @@ a Welch sequence. -/
 @[category research open, AMS 5 94]
 theorem golomb_taylor_conjecture {n : ℕ} [NeZero n] (f : Equiv.Perm (Fin n))
     (hf : IsCostas f) : IsSinglyPeriodic f ↔ IsWelch f := by
+  sorry
+
+/-- Every Welch permutation of positive order $n$ is singly periodic Costas
+(Golomb and Taylor, 1984; Rubio and Torres, [arXiv:2210.16661](https://arxiv.org/abs/2210.16661),
+Proposition 2). -/
+@[category research solved, AMS 5 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=<PALOMAR_ENTRY_ID>"]
+theorem golomb_taylor_conjecture.variants.isWelch_imp_isSinglyPeriodic
+    {n : ℕ} [NeZero n] (f : Equiv.Perm (Fin n)) (hw : IsWelch f) :
+    IsSinglyPeriodic f := by
+  sorry
+
+/-- No permutation of odd order $n \ge 3$ is singly periodic Costas (Golomb and Taylor, 1984). -/
+@[category research solved, AMS 5 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=<PALOMAR_ENTRY_ID>"]
+theorem golomb_taylor_conjecture.variants.not_isSinglyPeriodic_of_odd
+    {n : ℕ} [NeZero n] (f : Equiv.Perm (Fin n)) (hodd : Odd n) (hn : 3 ≤ n) :
+    ¬ IsSinglyPeriodic f := by
+  sorry
+
+/-- For every singly periodic Costas permutation $f$ of even order $n \ge 2$, the cyclic column
+displacement from symbol $0$ to symbol $n - 1$ equals $n / 2$ in `ZMod n`. -/
+@[category research solved, AMS 5 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=<PALOMAR_ENTRY_ID>"]
+theorem golomb_taylor_conjecture.variants.singlyPeriodic_antipodal_sub
+    {n : ℕ} [NeZero n] (f : Equiv.Perm (Fin n))
+    (heven : Even n) (hn : 2 ≤ n) (hf : IsSinglyPeriodic f) :
+    ((f.symm ⟨n - 1, Nat.sub_lt (NeZero.pos n) Nat.one_pos⟩).val : ZMod n) -
+      ((f.symm ⟨0, NeZero.pos n⟩).val : ZMod n) = ((n / 2 : ℕ) : ZMod n) := by
+  sorry
+
+/-- At prime $n + 1$, a permutation of `Fin n` is circular Costas modulo $n + 1$ if and only if
+it is a Welch permutation (Golomb and Moreno, 1996; Muratović-Ribić, Pott, Thomson, and Wang,
+2015, Theorem 3.4). -/
+@[category research solved, AMS 5 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=<PALOMAR_ENTRY_ID>"]
+theorem golomb_taylor_conjecture.variants.isCircularCostas_iff_isWelch_of_prime
+    {n : ℕ} [NeZero n] (f : Equiv.Perm (Fin n)) [Fact (n + 1).Prime] :
+    IsCircularCostas f ↔ IsWelch f := by
+  sorry
+
+/-- A singly periodic Costas permutation fails `IsCircularCostas` if and only if
+`HasComplementarySignPair` holds. -/
+@[category research solved, AMS 5 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=<PALOMAR_ENTRY_ID>"]
+theorem golomb_taylor_conjecture.variants.not_isCircularCostas_iff_complementarySignPair
+    {n : ℕ} [NeZero n] {f : Equiv.Perm (Fin n)} (hf : IsSinglyPeriodic f) :
+    ¬ IsCircularCostas f ↔ HasComplementarySignPair f := by
+  sorry
+
+/-- For even $n \ge 2$, no nonzero cyclic lag of a singly periodic Costas permutation can fail
+circularity by a single collided residue. -/
+@[category research solved, AMS 5 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=<PALOMAR_ENTRY_ID>"]
+theorem golomb_taylor_conjecture.variants.card_collided_residues_ne_one
+    {n : ℕ} [NeZero n] {f : Equiv.Perm (Fin n)}
+    (heven : Even n) (hn : 2 ≤ n) (hf : IsSinglyPeriodic f) {d : Fin n} (hd : d ≠ 0) :
+    (collidedResidues f d).card ≠ 1 := by
+  sorry
+
+/-- For $1 \le n \le 15$, a Costas permutation of order $n$ is singly periodic if and only if it
+is a Welch permutation (including even orders $n = 8, 14$ with odd composite $n + 1 \in \{9, 15\}$).
+-/
+@[category research solved, AMS 5 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=<PALOMAR_ENTRY_ID>"]
+theorem golomb_taylor_conjecture.variants.upto_fifteen
+    {n : ℕ} [NeZero n] (f : Equiv.Perm (Fin n)) (hn : n ≤ 15) (hf : IsCostas f) :
+    IsSinglyPeriodic f ↔ IsWelch f := by
   sorry
 
 end Arxiv.«2210.16661»
