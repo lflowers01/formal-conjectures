@@ -124,7 +124,7 @@ theorem kalai_triangulations (n : ℕ) (hn : 4 ≤ n) (𝒯 : Finset (Finset (�
 /-- Specification equivalence with `IsTriangulation`, Catalan count $C_{n-2}$, and ear-star
 attainment of $C_{n-3}$ for $4 \le n \le 10$. -/
 @[category textbook, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=<PALOMAR_ENTRY_ID>"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000035"]
 theorem kalai_triangulations.variants.ambientTriangulations_spec_and_card
     (n : ℕ) (hn : 4 ≤ n) (h10 : n ≤ 10) :
     (∀ T, T ∈ ambientTriangulations n ↔ IsTriangulation n T) ∧
@@ -137,7 +137,7 @@ theorem kalai_triangulations.variants.ambientTriangulations_spec_and_card
 convex $n$-gon has cardinality at most $C_{n-3}$ (proved for $n \le 7$ by Olarte, Santos,
 Spreer, and Stump, 2020, Corollary 1.9). -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=<PALOMAR_ENTRY_ID>"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000035"]
 theorem kalai_triangulations.variants.le_ten (n : ℕ) (hn : 4 ≤ n) (h10 : n ≤ 10)
     (ℱ : Finset (Finset (ℕ × ℕ))) (hℱ : ∀ T ∈ ℱ, IsTriangulation n T)
     (hint : ∀ T ∈ ℱ, ∀ S ∈ ℱ, (T ∩ S).Nonempty) :
@@ -147,7 +147,7 @@ theorem kalai_triangulations.variants.le_ten (n : ℕ) (hn : 4 ≤ n) (h10 : n �
 /-- For $4 \le n \le 10$, a pairwise chord-intersecting family of triangulations of the convex
 $n$-gon has cardinality $C_{n-3}$ if and only if it is the full ear-star of an ear chord. -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=<PALOMAR_ENTRY_ID>"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000035"]
 theorem kalai_triangulations.variants.eq_catalan_iff (n : ℕ) (hn : 4 ≤ n) (h10 : n ≤ 10)
     (ℱ : Finset (Finset (ℕ × ℕ))) (hℱ : ∀ T ∈ ℱ, IsTriangulation n T)
     (hint : ∀ T ∈ ℱ, ∀ S ∈ ℱ, (T ∩ S).Nonempty) :
@@ -157,7 +157,7 @@ theorem kalai_triangulations.variants.eq_catalan_iff (n : ℕ) (hn : 4 ≤ n) (h
 /-- Hilton–Milner bound and attainment for $7$-gon triangulations: every non-trivial
 intersecting family has cardinality at most $11$, and cardinality $11$ is attained. -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=<PALOMAR_ENTRY_ID>"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000035"]
 theorem kalai_triangulations.variants.hilton_milner_seven :
     (∀ ℱ, IsNonTrivialIntersecting 7 ℱ → ℱ.card ≤ 11) ∧
       ∃ ℱ, IsNonTrivialIntersecting 7 ℱ ∧ ℱ.card = 11 := by
@@ -166,7 +166,7 @@ theorem kalai_triangulations.variants.hilton_milner_seven :
 /-- Hilton–Milner bound and attainment for $8$-gon triangulations: every non-trivial
 intersecting family has cardinality at most $32$, and cardinality $32$ is attained. -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=<PALOMAR_ENTRY_ID>"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000035"]
 theorem kalai_triangulations.variants.hilton_milner_eight :
     (∀ ℱ, IsNonTrivialIntersecting 8 ℱ → ℱ.card ≤ 32) ∧
       ∃ ℱ, IsNonTrivialIntersecting 8 ℱ ∧ ℱ.card = 32 := by
@@ -175,7 +175,7 @@ theorem kalai_triangulations.variants.hilton_milner_eight :
 /-- Fractional clique numbers of the diagonal-intersection graphs of $n$-gon triangulations for
 $5 \le n \le 8$: $5 / 2$, $6$, $63 / 4$, and $133 / 3$, each exceeding $C_{n-3}$. -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=<PALOMAR_ENTRY_ID>"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000035"]
 theorem kalai_triangulations.variants.fractional_clique_five_to_eight :
     HasFractionalCliqueNumber 5 (5 / 2) ∧
       HasFractionalCliqueNumber 6 6 ∧
