@@ -117,7 +117,7 @@ theorem ramsey_non_nested.variants.three_mul_sub_one (n : ℕ) (hn : 1 ≤ n) :
 ([Conjecture 2.5](https://arxiv.org/pdf/2210.10135#page=5) of Barát, Gyárfás and Tóth;
 [Problem 1.1](https://arxiv.org/pdf/2511.02892#page=2) of Barát). -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000000"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000001"]
 theorem ramsey_non_nested.variants.three_mul_sub_one_le_five (n : ℕ) (hn₁ : 1 ≤ n)
     (hn₅ : n ≤ 5) :
     IsLeast {m | HasMonoNonNestedMatching m n} (3 * n - 1) := by
@@ -127,7 +127,7 @@ theorem ramsey_non_nested.variants.three_mul_sub_one_le_five (n : ℕ) (hn₁ : 
 $k = 4$ infinite family of [Conjecture 2.8](https://arxiv.org/pdf/2210.10135#page=6) of Barát,
 Gyárfás and Tóth. -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000000"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000001"]
 theorem ramsey_non_nested_offdiag_four (n : ℕ) (hn : 4 ≤ n) :
     IsLeast {m | HasNonNestedRamsey m 4 n} (2 * n + 3) := by
   sorry
@@ -136,7 +136,7 @@ theorem ramsey_non_nested_offdiag_four (n : ℕ) (hn : 4 ≤ n) :
 $k = 5$ infinite family of [Conjecture 2.8](https://arxiv.org/pdf/2210.10135#page=6) of Barát,
 Gyárfás and Tóth. -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000000"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000001"]
 theorem ramsey_non_nested_offdiag_five (n : ℕ) (hn : 5 ≤ n) :
     IsLeast {m | HasNonNestedRamsey m 5 n} (2 * n + 4) := by
   sorry
@@ -145,7 +145,7 @@ theorem ramsey_non_nested_offdiag_five (n : ℕ) (hn : 5 ≤ n) :
 $k \le n$ ([Conjecture 2.8](https://arxiv.org/pdf/2210.10135#page=6) of Barát, Gyárfás and
 Tóth). -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000000"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000001"]
 theorem ramsey_non_nested_offdiag_le_five (k n : ℕ) (hk₁ : 1 ≤ k) (hk₅ : k ≤ 5)
     (hkn : k ≤ n) :
     IsLeast {m | HasNonNestedRamsey m k n} (2 * n + k - 1) := by
@@ -156,7 +156,7 @@ monochromatic non-nested matching of size $n$, improving the published $4n - 3$ 
 Gyárfás and Tóth ([Theorem 2.18](https://arxiv.org/pdf/2210.10135#page=7); cf. Section 3.2 of
 [arXiv:2512.15461](https://arxiv.org/pdf/2512.15461#page=14)). -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000000"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000001"]
 theorem hasMonoNonNestedMatching_four_mul_sub_six (n : ℕ) (hn : 5 ≤ n) :
     HasMonoNonNestedMatching (4 * n - 6) n := by
   sorry
@@ -165,7 +165,7 @@ theorem hasMonoNonNestedMatching_four_mul_sub_six (n : ℕ) (hn : 5 ≤ n) :
 $3n - 1$ and the upper bound $\max(3n - 1, 4n - 6)$ (exact for $1 \le n \le 5$ and at most
 $4n - 6$ for all $n \ge 5$). -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000000"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000001"]
 theorem ramsey_non_nested_bounds (n : ℕ) (hn : 1 ≤ n) :
     3 * n - 1 ∈ lowerBounds {m | HasMonoNonNestedMatching m n} ∧
       HasMonoNonNestedMatching (max (3 * n - 1) (4 * n - 6)) n := by
