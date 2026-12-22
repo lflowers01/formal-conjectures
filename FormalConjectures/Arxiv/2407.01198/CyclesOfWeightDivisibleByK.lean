@@ -57,7 +57,7 @@ theorem exists_cycle_weight_dvd (k : ℕ) (hk : 2 ≤ k) {V : Type*} [Fintype V]
 weights. -/
 @[category research solved, AMS 5,
   formal_proof using lean4 at
-    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000000&version=1"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000100"]
 theorem exists_cycle_weight_dvd.variants.three {V : Type*} [Fintype V] (G : SimpleGraph V)
     [DecidableRel G.Adj] (hG : 4 ≤ G.minDegree) (wv : V → ℤ) (we : Sym2 V → ℤ) :
     ∃ (v : V) (c : G.Walk v v), c.IsCycle ∧ (3 : ℤ) ∣ cycleWeight wv we c := by
@@ -67,7 +67,7 @@ theorem exists_cycle_weight_dvd.variants.three {V : Type*} [Fintype V] (G : Simp
 $\forall a \in A, a + a = 0$) at minimum degree at least $|A| + 1$. -/
 @[category research solved, AMS 5,
   formal_proof using lean4 at
-    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000000&version=1"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000100"]
 theorem exists_cycle_weight_dvd.variants.two_torsion_pure_edge {V : Type*} [Fintype V]
     {A : Type*} [AddCommGroup A] [Fintype A] (hA : 2 ≤ Fintype.card A)
     (h2 : ∀ a : A, a + a = 0) (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -78,7 +78,7 @@ theorem exists_cycle_weight_dvd.variants.two_torsion_pure_edge {V : Type*} [Fint
 /-- The case $k = 4$ at minimum degree at least $5$ when every integer vertex weight is even. -/
 @[category research solved, AMS 5,
   formal_proof using lean4 at
-    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000000&version=1"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000100"]
 theorem exists_cycle_weight_dvd.variants.four_even_vertex_weights {V : Type*} [Fintype V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (hG : 5 ≤ G.minDegree)
     (wv : V → ℤ) (hwv : ∀ u, 2 ∣ wv u) (we : Sym2 V → ℤ) :
