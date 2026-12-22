@@ -131,7 +131,7 @@ theorem golomb_taylor_conjecture {n : ℕ} [NeZero n] (f : Equiv.Perm (Fin n))
 (Golomb and Taylor, 1984; Rubio and Torres, [arXiv:2210.16661](https://arxiv.org/abs/2210.16661),
 Proposition 2). -/
 @[category research solved, AMS 5 94, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=<PALOMAR_ENTRY_ID>"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000015"]
 theorem golomb_taylor_conjecture.variants.isWelch_imp_isSinglyPeriodic
     {n : ℕ} [NeZero n] (f : Equiv.Perm (Fin n)) (hw : IsWelch f) :
     IsSinglyPeriodic f := by
@@ -139,7 +139,7 @@ theorem golomb_taylor_conjecture.variants.isWelch_imp_isSinglyPeriodic
 
 /-- No permutation of odd order $n \ge 3$ is singly periodic Costas (Golomb and Taylor, 1984). -/
 @[category research solved, AMS 5 94, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=<PALOMAR_ENTRY_ID>"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000015"]
 theorem golomb_taylor_conjecture.variants.not_isSinglyPeriodic_of_odd
     {n : ℕ} [NeZero n] (f : Equiv.Perm (Fin n)) (hodd : Odd n) (hn : 3 ≤ n) :
     ¬ IsSinglyPeriodic f := by
@@ -148,7 +148,7 @@ theorem golomb_taylor_conjecture.variants.not_isSinglyPeriodic_of_odd
 /-- For every singly periodic Costas permutation $f$ of even order $n \ge 2$, the cyclic column
 displacement from symbol $0$ to symbol $n - 1$ equals $n / 2$ in `ZMod n`. -/
 @[category research solved, AMS 5 94, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=<PALOMAR_ENTRY_ID>"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000015"]
 theorem golomb_taylor_conjecture.variants.singlyPeriodic_antipodal_sub
     {n : ℕ} [NeZero n] (f : Equiv.Perm (Fin n))
     (heven : Even n) (hn : 2 ≤ n) (hf : IsSinglyPeriodic f) :
@@ -160,7 +160,7 @@ theorem golomb_taylor_conjecture.variants.singlyPeriodic_antipodal_sub
 it is a Welch permutation (Golomb and Moreno, 1996; Muratović-Ribić, Pott, Thomson, and Wang,
 2015, Theorem 3.4). -/
 @[category research solved, AMS 5 94, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=<PALOMAR_ENTRY_ID>"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000015"]
 theorem golomb_taylor_conjecture.variants.isCircularCostas_iff_isWelch_of_prime
     {n : ℕ} [NeZero n] (f : Equiv.Perm (Fin n)) [Fact (n + 1).Prime] :
     IsCircularCostas f ↔ IsWelch f := by
@@ -169,7 +169,7 @@ theorem golomb_taylor_conjecture.variants.isCircularCostas_iff_isWelch_of_prime
 /-- A singly periodic Costas permutation fails `IsCircularCostas` if and only if
 `HasComplementarySignPair` holds. -/
 @[category research solved, AMS 5 94, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=<PALOMAR_ENTRY_ID>"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000015"]
 theorem golomb_taylor_conjecture.variants.not_isCircularCostas_iff_complementarySignPair
     {n : ℕ} [NeZero n] {f : Equiv.Perm (Fin n)} (hf : IsSinglyPeriodic f) :
     ¬ IsCircularCostas f ↔ HasComplementarySignPair f := by
@@ -178,7 +178,7 @@ theorem golomb_taylor_conjecture.variants.not_isCircularCostas_iff_complementary
 /-- For even $n \ge 2$, no nonzero cyclic lag of a singly periodic Costas permutation can fail
 circularity by a single collided residue. -/
 @[category research solved, AMS 5 94, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=<PALOMAR_ENTRY_ID>"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000015"]
 theorem golomb_taylor_conjecture.variants.card_collided_residues_ne_one
     {n : ℕ} [NeZero n] {f : Equiv.Perm (Fin n)}
     (heven : Even n) (hn : 2 ≤ n) (hf : IsSinglyPeriodic f) {d : Fin n} (hd : d ≠ 0) :
@@ -189,7 +189,7 @@ theorem golomb_taylor_conjecture.variants.card_collided_residues_ne_one
 is a Welch permutation (including even orders $n = 8, 14$ with odd composite $n + 1 \in \{9, 15\}$).
 -/
 @[category research solved, AMS 5 94, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=<PALOMAR_ENTRY_ID>"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000015"]
 theorem golomb_taylor_conjecture.variants.upto_fifteen
     {n : ℕ} [NeZero n] (f : Equiv.Perm (Fin n)) (hn : n ≤ 15) (hf : IsCostas f) :
     IsSinglyPeriodic f ↔ IsWelch f := by
